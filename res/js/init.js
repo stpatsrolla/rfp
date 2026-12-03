@@ -180,7 +180,7 @@ function renderLineItems() {
                         $${rowTotal}
                     </td>
                     <td class="no-print">
-                        <button type="button" onclick="removeLineItem(${item.id})" title="Remove Line">
+                        <button type="button" onclick="removeLineItem(${item.id})" title="Remove Line" class="delete-button">
                             <i class="fa-solid fa-trash-can"></i>
                         </button>
                     </td>
@@ -200,7 +200,10 @@ function calculateTotals() {
     const grandTotal = Math.max(0, subtotal + shipping - discount);
 
     document.getElementById('subtotal-display').innerText = '$' + subtotal.toFixed(2);
-    document.getElementById('grand-total-display').innerText = '$' + grandTotal.toFixed(2);
+
+    for (element of document.querySelectorAll('.grand-total-display')) {
+        element.innerText = '$' + grandTotal.toFixed(2);
+    }
 }
 
 // Signature Canvas & Typed Signature Logic
@@ -740,7 +743,7 @@ function printTemplate() {
     }
 
     // completely futz up the table by removing all labels
-    let table = document.querySelector('table');
+    let table = document.querySelector('#items-table');
 
     for (let input of table.querySelectorAll('input')) {
         input.value = '';
@@ -749,8 +752,12 @@ function printTemplate() {
         total.textContent = '';
     }
 
-    for (let i of ['subtotal-display', 'sales-tax', 'grand-total-display']) {
+    for (let i of ['subtotal-display', 'sales-tax']) {
         document.querySelector(`#${i}`).textContent = '';
+    }
+
+    for (let i of document.querySelectorAll('.grand-total-display')) {
+        i.textContent = '';
     }
 
     // footer only on page 2

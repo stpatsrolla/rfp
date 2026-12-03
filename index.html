@@ -74,7 +74,15 @@
                     <h3 class="flex-fill">Recent Changes</h3>
                     <button type="button" class="underlined" onclick="closeChangelogModal()">X</button>
                 </div>
-                <p>Last Update: Nov. 23, 2026</p>
+                <p>Last Update: Dec. 5, 2026</p>
+                <p>
+                    <ul>
+                        <li>Signature now appears before itemization, for layout reasons.</li>
+                        <li>When printing, a grand total now appears on page 1.</li>
+                        <li>The "Add line items" button has been moved to the "Subtotal" line.</li>
+                    </ul>
+                </p>
+                <p>Nov. 23, 2026</p>
                 <p>
                     <ul>
                         <li>Added "Pay this bill (attached)" as a possible order method.</li>
@@ -235,89 +243,13 @@
                     </div>
                 </div>
             </section>
-
-            <!-- SECTION 3: PURCHASE DETAILS & ITEMIZATION TABLE -->
-            <section style="break-inside:auto">
-                <div class="section-header flex">
-                    <h3 class="uppercase flex  flex-fill">
-                        <i class="fa-solid fa-list-check"></i>
-                        <span>3. Itemization</span>
-                    </h3>
-                    <button type="button" type="button" onclick="addLineItem()" class="no-print fancy thicker">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>Add Line Item</span>
-                    </button>
-                </div>
-                <div class="no-print">
-                    <p class="uppercase bold small">Please type your figures in the <span class="border">circled
-                            boxes</span>.<br>If you do not know a value, you may leave it blank to be filled in later by
-                        hand.<br><span class="red">You may not leave "Item Cost" or "Quantity" blank.</span></p>
-                </div>
-                <div id="itemization">
-                    <table id="items-table">
-                        <thead>
-                            <tr class="bold uppercase">
-                                <th>Vendor</th>
-                                <th>Account #</th>
-                                <th>Item Description / Category</th>
-                                <th style="text-align:center">Qty</th>
-                                <th style="text-align:right">Unit Cost</th>
-                                <th style="text-align:right">Total Cost</th>
-                                <th style="text-align:center" class="no-print"></th>
-                            </tr>
-                        </thead>
-                        <tbody id="line-items-tbody">
-                        <!-- Dynamic Itemization Rows -->
-                        </tbody>
-                        <tfoot style="break-inside:avoid">
-                            <tr>
-                                <td colspan="5" class="bold uppercase">Subtotal:</td>
-                                <td class="bold" id="subtotal-display">$0.00</td>
-                                <td class="no-print"></td>
-                            </tr>
-                            <tr>
-                                <td colspan="5" class="bold uppercase">Shipping & Handling:</td>
-                                <td>
-                                    <div class="flex centered">
-                                        <span>$</span>
-                                        <input type="number" id="shipping_amount" name="shipping_amount" step="0.01" value="0.00"
-                                            oninput="calculateTotals()">
-                                    </div>
-                                </td>
-                                <td class="no-print"></td>
-                            </tr>
-                            <tr>
-                                <td colspan="5" class="bold uppercase">Discounts / Coupons:</td>
-                                <td>
-                                    <div class="flex centered">
-                                        <span>$</span>
-                                        <input type="number" id="discount_amount" name="discount_amount" step="0.01" value="0.00"
-                                            oninput="calculateTotals()">
-                                    </div>
-                                </td>
-                                <td class="no-print"></td>
-                            </tr>
-                            <tr>
-                                <td colspan="5" class="bold uppercase">Sales Tax (Tax Exempt):</td>
-                                <td id="sales-tax">$0.00</td>
-                                <td class="no-print"></td>
-                            </tr>
-                            <tr class="bold grand-total">
-                                <td colspan="5" class="uppercase">Grand Total:</td>
-                                <td id="grand-total-display">$0.00</td>
-                                <td class="no-print"></td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            </section>
             
-            <!-- SECTION 4: AUTHORIZATION & DIGITAL SIGNATURE -->
+            <!-- SECTION 3: AUTHORIZATION & DIGITAL SIGNATURE -->
             <section>
                 <div class="section-header">
                     <h3 class="uppercase bold  flex">
                         <i class="fa-solid fa-signature"></i>
-                        <span>4. Authorization & Principal / Pastor Signature</span>
+                        <span>3. Authorization & Principal / Pastor Signature</span>
                     </h3>
                 </div>
                 <div class="no-print">
@@ -372,6 +304,93 @@
                 </div>
 
             </section>
+
+            <!-- SECTION 4: PURCHASE DETAILS & ITEMIZATION TABLE -->
+            <section style="break-inside:auto">
+                <div class="section-header flex">
+                    <h3 class="uppercase flex  flex-fill">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>4. Itemization</span>
+                    </h3>
+                </div>
+                <div id="totals" class="print-only">
+                    <table>
+                        <tr class="bold grand-total">
+                            <td class="uppercase" style="width:auto">Grand Total:</td>
+                            <td class="grand-total-display">$0.00</td>
+                            <td class="no-print" style="display:none"></td> <!-- I LOVE HACKS -->
+                        </tr>
+                    </table>
+                    <p class="uppercase bold small centered padded">Full itemization on next page.</p>
+                </div>
+                <div class="no-print">
+                    <p class="uppercase bold small">Please type your figures in the <span class="border">circled
+                            boxes</span>.<br>If you do not know a value, you may leave it blank to be filled in later by
+                        hand.<br><span class="red">You may not leave "Item Cost" or "Quantity" blank.</span></p>
+                </div>
+                <div id="itemization" style="break-before:page">
+                    <table id="items-table" class="table">
+                        <thead>
+                            <tr class="bold uppercase">
+                                <th>Vendor</th>
+                                <th>Account #</th>
+                                <th>Item Description / Category</th>
+                                <th style="text-align:center">Qty</th>
+                                <th style="text-align:right">Unit Cost</th>
+                                <th style="text-align:right">Total Cost</th>
+                                <th style="text-align:center" class="no-print"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="line-items-tbody">
+                        <!-- Dynamic Itemization Rows -->
+                        </tbody>
+                        <tfoot style="break-inside:avoid">
+                            <tr>
+                                <td colspan="5" class="bold uppercase">Subtotal:</td>
+                                <td class="bold" id="subtotal-display">$0.00</td>
+                                <td class="no-print" style="padding:0">
+                                    <button type="button" type="button" onclick="addLineItem()" class="no-print fancy" style="padding: 3px;" title="Add Line Item">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" class="bold uppercase">Shipping & Handling:</td>
+                                <td>
+                                    <div class="flex centered">
+                                        <span>$</span>
+                                        <input type="number" id="shipping_amount" name="shipping_amount" step="0.01" value="0.00"
+                                            oninput="calculateTotals()">
+                                    </div>
+                                </td>
+                                <td class="no-print"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" class="bold uppercase">Discounts / Coupons:</td>
+                                <td>
+                                    <div class="flex centered">
+                                        <span>$</span>
+                                        <input type="number" id="discount_amount" name="discount_amount" step="0.01" value="0.00"
+                                            oninput="calculateTotals()">
+                                    </div>
+                                </td>
+                                <td class="no-print"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" class="bold uppercase">Sales Tax (Tax Exempt):</td>
+                                <td id="sales-tax">$0.00</td>
+                                <td class="no-print"></td>
+                            </tr>
+                            <tr class="bold grand-total">
+                                <td colspan="5" class="uppercase">Grand Total:</td>
+                                <td class="grand-total-display">$0.00</td>
+                                <td class="no-print"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
             <!-- SECTION 5: FILE ATTACHMENT -->
             <section class="no-print">
                 <div class="section-header">
